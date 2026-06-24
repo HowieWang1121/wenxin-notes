@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wenxin-notes
+    env: node
+    buildCommand: npm install && npx prisma generate && next build
+    startCommand: npx prisma migrate deploy && next start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wenxin-db
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+
+databases:
+  - name: wenxin-db
+    plan: free
