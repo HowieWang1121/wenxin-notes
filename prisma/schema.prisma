@@ -1,0 +1,96 @@
+// ====== 文心笔记 - 数据库模型（PostgreSQL） ======
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String     @id @default(cuid())
+  name           String?
+  email          String     @unique
+  emailVerified  DateTime?
+  passwordHash   String
+  image          String?
+  loginAttempts  Int        @default(0) @map("login_attempts")
+  lockedUntil    DateTime?  @map("locked_until")
+  createdAt      DateTime   @default(now()) @map("created_at")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+
+  notes          Note[]
+  favorites      Favorite[]
+
+  @@map("users")
+}
+
+model VerificationToken {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  type       String
+  token      String   @unique
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([token])
+  @@map("verification_tokens")
+}
+
+model Note {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  title       String   @default("")
+  courseName  String   @default("") @map("course_name")
+  workTitle   String   @default("") @map("work_title")
+  author      String   @default("")
+  date        String   @default("")
+  pageNumber  String   @default("") @map("page_number")
+  content     String   @default("")
+  annotations Json     @default("[]")
+  keyPoints   Json     @default("[]") @map("key_points")
+  mindExtensions Json  @default("[]") @map("mind_extensions")
+  paperStyle  String   @default("ruled") @map("paper_style")
+  pageSize    String   @default("A4") @map("page_size")
+  orientation String   @default("portrait")
+  templateId  String?  @map("template_id")
+  isFavorite  Boolean  @default(false) @map("is_favorite")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  owner       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("notes")
+}
+
+model Favorite {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  templateId String   @map("template_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  owner      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, templateId])
+  @@index([userId])
+  @@map("favorites")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  action    String
+  resource  String
+  ip        String?
+  metadata  Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

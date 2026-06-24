@@ -1,0 +1,32 @@
+# ====== 文心笔记 — 一键部署 ======
+# docker compose up -d
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wenxin
+      POSTGRES_PASSWORD: wenxin123
+      POSTGRES_DB: wenxin_notes
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wenxin"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://wenxin:wenxin123@db:5432/wenxin_notes"
+      AUTH_SECRET: "prod-secret-change-me-$(openssl rand -base64 32)"
+      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

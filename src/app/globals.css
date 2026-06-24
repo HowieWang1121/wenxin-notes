@@ -1,26 +1,327 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* ===== 汉语言文学笔记 - 设计系统 ===== */
+/* Scandinavian Minimalism × Editorial Design × Warm Academic */
 
 @theme inline {
+  /* ---- Base ---- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-noto-serif);
+
+  /* ---- Primary: Warm Earth ---- */
+  --color-oat: var(--oat);
+  --color-warm-beige: var(--warm-beige);
+  --color-cream: var(--cream);
+
+  /* ---- Accent: Literary Palette ---- */
+  --color-sage: var(--sage);
+  --color-dusty-blue: var(--dusty-blue);
+  --color-terracotta: var(--terracotta);
+
+  /* ---- Semantic ---- */
+  --color-charcoal: var(--charcoal);
+  --color-soft-black: var(--soft-black);
+  --color-paper: var(--paper);
+
+  /* ---- Radii: Soft & Organic ---- */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.6);
+  --radius-2xl: calc(var(--radius) * 2.2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+
+  /* ---- shadcn compat ---- */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============ LIGHT MODE ============ */
+:root {
+  /* Brand palette */
+  --oat: #F5F0E8;
+  --warm-beige: #E8DDD0;
+  --cream: #FAF8F5;
+  --sage: #BFC9B3;
+  --dusty-blue: #B7C3CF;
+  --terracotta: #C9A18B;
+  --charcoal: #333333;
+  --soft-black: #2C2C2C;
+  --paper: #FAF8F5;
+
+  /* Semantic tokens */
+  --background: #FAF8F5;
+  --foreground: #333333;
+  --card: #FBF9F6;
+  --card-foreground: #333333;
+  --popover: #FBF9F6;
+  --popover-foreground: #333333;
+  --primary: #5B6C4F;
+  --primary-foreground: #FAF8F5;
+  --secondary: #F5F0E8;
+  --secondary-foreground: #4A4A4A;
+  --muted: #F0ECE5;
+  --muted-foreground: #8C8C8C;
+  --accent: #EDE8DF;
+  --accent-foreground: #4A4A4A;
+  --destructive: #C97070;
+  --border: #E5DFD5;
+  --input: #E5DFD5;
+  --ring: #BFC9B3;
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar: #F5F0E8;
+  --sidebar-foreground: #4A4A4A;
+  --sidebar-primary: #5B6C4F;
+  --sidebar-primary-foreground: #FAF8F5;
+  --sidebar-accent: #EDE8DF;
+  --sidebar-accent-foreground: #4A4A4A;
+  --sidebar-border: #E5DFD5;
+  --sidebar-ring: #BFC9B3;
+}
+
+/* ============ DARK MODE ============ */
+.dark {
+  --oat: #3A3530;
+  --warm-beige: #4A423C;
+  --cream: #2C2824;
+  --sage: #7A8B71;
+  --dusty-blue: #7A8794;
+  --terracotta: #A0786B;
+  --charcoal: #D4CFC8;
+  --soft-black: #E8E4DC;
+  --paper: #1E1C18;
+
+  --background: #1E1C18;
+  --foreground: #D4CFC8;
+  --card: #25231F;
+  --card-foreground: #D4CFC8;
+  --popover: #25231F;
+  --popover-foreground: #D4CFC8;
+  --primary: #8A9B7A;
+  --primary-foreground: #1E1C18;
+  --secondary: #2C2824;
+  --secondary-foreground: #D4CFC8;
+  --muted: #2C2824;
+  --muted-foreground: #8A8580;
+  --accent: #302C27;
+  --accent-foreground: #D4CFC8;
+  --destructive: #B06060;
+  --border: #3A3530;
+  --input: #3A3530;
+  --ring: #7A8B71;
+  --radius: 0.75rem;
+
+  --sidebar: #1E1C18;
+  --sidebar-foreground: #D4CFC8;
+  --sidebar-primary: #8A9B7A;
+  --sidebar-primary-foreground: #1E1C18;
+  --sidebar-accent: #2C2824;
+  --sidebar-accent-foreground: #D4CFC8;
+  --sidebar-border: #3A3530;
+  --sidebar-ring: #7A8B71;
+}
+
+/* ============ BASE ============ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  /* Editorial typography scale */
+  h1 { @apply text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight leading-tight; }
+  h2 { @apply text-2xl md:text-3xl font-normal tracking-tight leading-snug; }
+  h3 { @apply text-xl md:text-2xl font-normal leading-snug; }
+  h4 { @apply text-lg md:text-xl font-normal leading-snug; }
+  p  { @apply leading-relaxed text-charcoal/80; }
+
+  /* Print styles */
+  @media print {
+    body {
+      background: white !important;
+      color: black !important;
+    }
+    .no-print { display: none !important; }
+    @page {
+      margin: 2cm;
+      size: A4;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============ UTILITIES ============ */
+@utility container-page {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility container-content {
+  @apply mx-auto max-w-4xl;
+}
+
+/* Paper texture */
+@utility paper-texture {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(200, 190, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(210, 200, 185, 0.04) 0%, transparent 50%);
+  background-color: var(--card);
+}
+
+.dark .paper-texture {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(120, 110, 100, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(100, 95, 85, 0.06) 0%, transparent 50%);
+}
+
+/* Organic card shape */
+@utility card-organic {
+  border-radius:
+    calc(var(--radius) * 2.2)
+    calc(var(--radius) * 1.6)
+    calc(var(--radius) * 2.8)
+    calc(var(--radius) * 1.8);
+}
+
+/* Hand-drawn line effect */
+@utility line-drawn {
+  border-bottom: 1px solid;
+  border-color: var(--border);
+  position: relative;
+}
+
+.dark .line-drawn {
+  border-color: var(--border);
+}
+
+/* Paper edge effect */
+@utility paper-edge {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    opacity: 0.5;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    opacity: 0.5;
+  }
+}
+
+/* Stamp/seal aesthetic */
+@utility seal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--terracotta);
+  color: var(--terracotta);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  transform: rotate(-2deg);
+}
+
+/* Ruled lines — 使用硬编码颜色（非 var(--border)），确保 html2canvas 导出时纹理不丢失 */
+@utility ruled-lines {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1.55rem,
+      #E5DFD5 1.55rem,
+      #E5DFD5 calc(1.55rem + 0.5px)
+    );
+  background-position: 0 0.8rem;
+}
+
+/* Grid pattern — 同上，硬编码颜色保证导出兼容 */
+@utility grid-pattern {
+  background-image:
+    linear-gradient(to right, #E5DFD5 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, #E5DFD5 0.5px, transparent 0.5px);
+  background-size: 1.5rem 1.5rem;
+}
+
+/* Highlight colors */
+@utility highlight-sage {
+  background: linear-gradient(180deg, transparent 60%, rgba(191, 201, 179, 0.35) 60%);
+}
+
+@utility highlight-terracotta {
+  background: linear-gradient(180deg, transparent 60%, rgba(201, 161, 139, 0.3) 60%);
+}
+
+@utility highlight-dusty-blue {
+  background: linear-gradient(180deg, transparent 60%, rgba(183, 195, 207, 0.35) 60%);
+}
+
+/* Scrollbar styling */
+@utility scrollbar-literary {
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    border-radius: 3px;
+    opacity: 0.3;
+  }
+  &::-webkit-scrollbar-thumb:hover { opacity: 0.5; }
+}
+
+/* Focus ring for literary feel */
+@utility focus-literary {
+  @apply outline-none;
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--sage);
+    @apply rounded-md;
+  }
 }
