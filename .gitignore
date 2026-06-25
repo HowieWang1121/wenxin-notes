@@ -1,8 +1,11 @@
 node_modules/
 .next/
+.env
 .env.local
+.env.production
 .env.production.local
 prisma/dev.db
 prisma/dev.db-journal
 *.db
 .DS_Store
+*.log
